@@ -1,14 +1,10 @@
 from core.db.database import SessionLocal
-from core.crud.students import CRUDStudent
+from core.crud.student import CRUDStudent
 from pathlib import Path
 from core.db.db_init import TestDB 
-import json
-from pathlib import Path
 
-def load_test_data(filename: str):
-    path = Path(__file__).parent /filename
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+from tests.test_utils import load_test_data
+
 
 def recreate_import():
     TestDB.recreate_all()
@@ -40,9 +36,8 @@ def update_by_id(id:int):
      db.close()
       
 def main():
-    recreate_import()
-    #delete_by_id(1)
-    update_by_id(2)
+    get_all()
+    #update_by_id(2)
     
 
 if __name__=="__main__":

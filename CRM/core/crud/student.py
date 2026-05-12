@@ -2,6 +2,7 @@ from core.models.student import Student, Source, StudentCRM
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from core.db.database import SessionLocal
+from core.crud.utils import Utils
 
 class CRUDStudent:
     @staticmethod
@@ -12,7 +13,7 @@ class CRUDStudent:
     
     @staticmethod
     def create(db:Session,data:dict):
-        student = CRUDStudent.model_from_json(Student,data)
+        student = Utils.model_from_json(Student,data)
         db.add(student)
         db.commit()
         db.refresh(student)
@@ -20,7 +21,7 @@ class CRUDStudent:
     @staticmethod
     def create_bulk(db:Session,data:list):
         try:
-            objects=[CRUDStudent.model_from_json(Student,item) for item in data]
+            objects=[Utils.model_from_json(Student,item) for item in data]
             db.add_all(objects)
             db.commit()    
             return {"inserted: ", len(objects)}

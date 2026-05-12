@@ -52,11 +52,11 @@ class TestDB:
         
     @staticmethod
     def recreate_all():
-        TestDB.drop_atomic()
+        TestDB.drop_all()
         TestDB.create_all()        
         
 def main():
-    TestDB.drop_all()
+    #TestDB.drop_all()
     TestDB.create_all()
     
     
