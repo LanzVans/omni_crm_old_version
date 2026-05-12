@@ -6,6 +6,5 @@ from CRM.core.crud.student import CRUDStudent
 
 class ServicesStudents:
     @staticmethod
-    def create_student(){
-
-    }
+    def create_student():
+        pass

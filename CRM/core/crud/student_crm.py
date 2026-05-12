@@ -7,7 +7,7 @@ from core.crud.utils import Utils
 class CRUDStudent_crm:
     @staticmethod
     def create_crm(db: Session, data:dict):
-        data=Utils.model_from_json(dict)
+        data=Utils.model_from_json(StudentCRM,data)
         db.add(data)
         db.commit()
         return 
@@ -21,10 +21,12 @@ class CRUDStudent_crm:
         crm=db.query(StudentCRM).filter(StudentCRM.id==id).first()
         db.delete(crm)
         db.commit()
-    
+        return crm
+
     @staticmethod
     def update_crm(db: Session, id:int, crm_in:dict ):
-        crm=db.query(StudentCRM)/filter(StudentCRM.id==id).first()
-        for key, value in crm_in.items:
+        crm=db.query(StudentCRM).filter(StudentCRM.id==id).first()
+        for key, value in crm_in.items():
             setattr(crm,key,value)
             db.commit()
+        return crm

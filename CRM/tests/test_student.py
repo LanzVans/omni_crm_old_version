@@ -1,10 +1,7 @@
 from core.db.database import SessionLocal
 from core.crud.student import CRUDStudent
-from pathlib import Path
 from core.db.db_init import TestDB 
-
 from tests.test_utils import load_test_data
-
 
 def recreate_import():
     TestDB.recreate_all()
@@ -32,13 +29,13 @@ def delete_by_id(id: int):
 def update_by_id(id:int):
      db=SessionLocal() 
      student_in={"first_name":"Nike"}
-     CRUDStudent.update(db,id,student_in).report()    
+     CRUDStudent.update(db,id,student_in)   
      db.close()
       
 def main():
-    get_all()
-    #update_by_id(2)
-    
+    #delete_by_id(2)
+    get_by_id(444)
+       
 
 if __name__=="__main__":
     main()
