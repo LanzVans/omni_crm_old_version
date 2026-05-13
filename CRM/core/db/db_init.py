@@ -1,4 +1,4 @@
-from core.models.student import Student,StudentCRM,Source
+from core.models.student import Student, StudentCRM, Source, StudentNote, StudentBalance, Payment, Lesson, Teacher
 from core.db.database import Base,engine
 from sqlalchemy import MetaData, text
 
