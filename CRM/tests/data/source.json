@@ -1,11 +1,13 @@
-{
-    "source1":{
+{   "source_bulk":[
+        {"name":"google_ads"},
+        {"name":"buki"},
+        {"name":"facebook"}
+],
+
+    "standard":{
          "name":"buki"
         },
-    "source2":{
-        "name":"facebook"
-    },
-    "source3":{
-        "name":"instagram"
+
+    "no_name":{
     }
 }

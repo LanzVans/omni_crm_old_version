@@ -32,15 +32,17 @@ class CRUDBase:
         return obj
     
     def delete(self,db:Session,id:int):
-        obj=self.get_or_404(db,id)
+        obj=self.get(db,id)
         db.delete(obj)
         db.commit()
         return obj
     
     def update(self, db:Session,id:int,obj_in:dict):
-        obj=self.get_or_404(db,id)
-        for key,value in (obj_in).values:
-            setattr(obj,key,value)
+        obj=self.get(db,id)
+        for key,value in (obj_in).items():
+            if getattr(obj,key)!=value:
+                print('bla')
+                setattr(obj,key,value)
         db.commit()
         return obj
 

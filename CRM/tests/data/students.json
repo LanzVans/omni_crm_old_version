@@ -81,5 +81,14 @@
     }
     
   ],
-  "student":{}
+  "student_create":{
+    "first_name": "NEW_first",
+    "last_name": "NEW_last",
+    "email": "NEW_mailn@gmail.com",
+    "phone": "+48575610689",
+    "status":"active"
+  },
+  "student_update":{
+    "email":"changed_taldykin@gmail.com"
+  }
 }
