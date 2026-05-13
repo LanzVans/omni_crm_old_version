@@ -1,34 +1,10 @@
 from sqlalchemy import (
-    Column,Integer,String,Date,ForeignKey,Text,Numeric,DateTime)
+    Column,Integer,String,Date,ForeignKey,Text)
 from sqlalchemy.orm import relationship
+
 from core.db.database import Base
-from enum import Enum
-import json
-from datetime import datetime, date
+from core.models.mixing import TimestampMixin,ORMReport
 
-from sqlalchemy import Column, DateTime, func
-
-class AlchemyEncoder(json.JSONEncoder):
-    def default(self, obj):
-        if isinstance(obj, (datetime, date)):
-            return obj.isoformat()
-        return super().default(obj)
-
-class TimestampMixin:
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True),server_default=func.now(), onupdate=func.now())
-
-class ORMReport:
-     def to_dict(self):
-        return {c.name: getattr(self, c.name) for c in self.__table__.columns}
-     def report(self):
-         object_json = json.dumps(
-             ORMReport.to_dict(self),
-             ensure_ascii=False,
-             indent=4,
-             cls=AlchemyEncoder
-         )
-         print(object_json)
 
 class Student(Base,TimestampMixin,ORMReport):
     __tablename__="students"
@@ -58,11 +34,9 @@ class StudentCRM(Base,TimestampMixin,ORMReport):
     
 class Source(Base):
     __tablename__="source"
-    
     id=Column(Integer,primary_key=True)
     name = Column(String, nullable=False)
-    
-    #student_crms=relationship("StudentCRM",back_populates="source")
+    student_crms=relationship("StudentCRM",back_populates="source")
     
     
     

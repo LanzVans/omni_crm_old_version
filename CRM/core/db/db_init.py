@@ -2,19 +2,15 @@ from core.models.student import Student,StudentCRM,Source
 from core.db.database import Base,engine
 from sqlalchemy import MetaData, text
 
-
-
-
 class TestDB:
-    
     @staticmethod
-    
     def drop_atomic():
         with engine.connect() as conn:
             conn.execute(text("DROP SCHEMA public CASCADE"))
             conn.execute(text("CREATE SCHEMA public"))
             conn.commit()
     
+    @staticmethod
     def drop_all():
         print("Dropping ALL tables...")
         Base.metadata.drop_all(bind=engine)
@@ -56,9 +52,9 @@ class TestDB:
         TestDB.create_all()        
         
 def main():
-    #TestDB.drop_all()
+    TestDB.drop_all()
     TestDB.create_all()
-    
+    pass
     
     
 if __name__=="__main__":
