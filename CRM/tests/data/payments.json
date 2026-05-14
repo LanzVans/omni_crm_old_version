@@ -1,0 +1,11 @@
+{
+    "standard": {
+        "student_id":1,
+        "amount":"500",
+        "date":"2026-05-25",
+        "method":"blick",
+        "status": "booked",
+        "comment": "comment"
+    }
+
+}

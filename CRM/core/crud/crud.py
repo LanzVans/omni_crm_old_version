@@ -1,7 +1,7 @@
-from datetime import date
-from sqlalchemy import Date
+from datetime import date, datetime 
+from sqlalchemy import Date,DateTime
 from sqlalchemy.orm import Session
-from core.models.student import Student,StudentCRM,Source
+from core.models.student import Student, StudentCRM, Source, StudentNote, StudentBalance, Payment, Lesson, Teacher
 
 class CRUDBase:
     model = None
@@ -57,10 +57,10 @@ class Utils:
             if key not in columns:
                 continue
             col = columns[key]
-            if isinstance(col.type, Date):
+            if isinstance(col.type, Date|DateTime):
                 if isinstance(value,str):
                     try:
-                        value=date.fromisoformat(value)
+                        value=datetime.fromisoformat(value)
                     except Exception:
                         value=None
             filtered[key]=value
@@ -71,10 +71,23 @@ class Utils:
 class CRUDStudent(CRUDBase):
     model = Student
 
-
 class CRUDStudentCRM(CRUDBase):
     model = StudentCRM
 
+class CRUDStudentNote(CRUDBase):
+    model = StudentNote
 
 class CRUDSource(CRUDBase):
     model = Source
+
+class CRUDStudentBalance(CRUDBase):
+    model = StudentBalance
+
+class CRUDPayment(CRUDBase):
+    model = Payment
+
+class CRUDTeacher(CRUDBase):
+    model = Teacher
+
+class CRUDLesson(CRUDBase):
+    model = Lesson

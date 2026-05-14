@@ -1,0 +1,300 @@
+{
+    "student_bulk":[
+    {
+      "first_name": "Kira",
+      "last_name": "Andyk",
+      "email": "andyk@example.com",
+      "phone": "+48883782288",
+      "status":"active"
+    },
+    {
+      "first_name": "Kuba",
+      "email": "egosek@gmail.com",
+      "phone": "+48693784626",
+      "status":"active"
+    },
+    {
+      "first_name": "Maks",
+      "email": "rzaba00000@poczta.onet.pl",
+      "phone": "+48693535747",
+      "status":"active"
+    },
+    {
+      "first_name": "Michał",
+      "last_name": "Figiel",
+      "email": "justyna.szpunar@gmail.com",
+      "phone": "+48601433313",
+      "status":"active"
+    },
+    {
+      "first_name": "Renat",
+      "last_name": "Shcherbakou",
+      "email": "test_renat@gmail.com",
+      "phone": "+48733929165",
+      "status":"active"
+    },
+    {
+      "first_name": "Rusłan",
+      "last_name": "Shcherbakou",
+      "email": "test_ruslan@gmail.com",
+      "phone": "+48733929165",
+      "status":"active"
+    },
+    {
+      "first_name": "Sofiya",
+      "email": "test_sofiya@gmail.com",
+      "phone": "+48797632793",
+      "status":"active"
+    },
+    {
+      "first_name": "Tymon",
+      "last_name": "Topolski",
+      "email": "iwona.topolska76@gmail.com",
+      "phone": "+48606356144",
+      "status":"active"
+    },
+    {
+      "first_name": "Yehor",
+      "last_name": "Kuchma",
+      "email": "test_yehor@gmail.com",
+      "phone": "+48737830317",
+      "status": "active"
+    },
+    {
+      "first_name": "Żenia",
+      "email":"test_zenia@gmail.com",
+      "phone":"+48793058607",
+      "status":"active"
+    },
+    {
+      "first_name": "Zuzanna",
+      "last_name": "Tokarska",
+      "email": "test_zuza@gmail.com",
+      "phone": "+48502632976",
+      "status": "active"
+    },
+    {
+      "first_name": "Yehor",
+      "last_name": "Taldykin",
+      "email": "test_taldykin@gmail.com",
+      "phone": "+48575610689",
+      "status":"active"
+    }
+    
+],
+    "teacher_bulk":[
+    {
+        "first_name": "Złata",
+        "last_name": "Łapcewicz",
+        "email": "złata@gmail.com",
+        "phone": "+48889401611",
+        "status":"active" },
+    {
+        "first_name": "Usevalad",
+        "last_name": "Łapcewicz",
+        "email": "lapcewiczu@gmail.com",
+        "phone": "+48889401611",
+        "status":"active"}
+],
+
+    "source_bulk":[
+        {"name":"google-ads"},
+        {"name":"facebook"},
+        {"name":"buki"}
+],
+
+    "payment_bulk": [
+        {"student_id": 1, "amount": "500", "date": "2026-05-25", "method": "blick", "status": "booked", "comment": "comment"},
+        {"student_id": 2, "amount": "200", "date": "2026-05-26", "method": "blick", "status": "booked", "comment": "comment1"},
+        {"student_id": 2, "amount": "100", "date": "2026-05-29", "method": "blick", "status": "booked", "comment": "comment1"},
+        {"student_id": 3, "amount": "80",  "date": "2026-05-29", "method": "cash",  "status": "booked", "comment": "comment1"},
+
+        {"student_id": 4, "amount": "150", "date": "2026-05-30", "method": "blick", "status": "completed", "comment": "payment ok"},
+        {"student_id": 5, "amount": "300", "date": "2026-05-30", "method": "cash",  "status": "booked", "comment": "paid in office"},
+        {"student_id": 6, "amount": "120", "date": "2026-05-31", "method": "blick", "status": "completed", "comment": "auto confirm"},
+        {"student_id": 7, "amount": "90",  "date": "2026-05-31", "method": "cash",  "status": "booked", "comment": "manual"},
+
+        {"student_id": 8, "amount": "250", "date": "2026-06-01", "method": "blick", "status": "booked", "comment": "comment2"},
+        {"student_id": 9, "amount": "400", "date": "2026-06-01", "method": "blick", "status": "completed", "comment": "monthly payment"},
+        {"student_id": 10, "amount": "180", "date": "2026-06-02", "method": "cash",  "status": "booked", "comment": "paid at lesson"},
+        {"student_id": 11, "amount": "220", "date": "2026-06-02", "method": "blick", "status": "completed", "comment": "ok"},
+
+        {"student_id": 12, "amount": "500", "date": "2026-06-03", "method": "blick", "status": "booked", "comment": "comment3"},
+        {"student_id": 1,  "amount": "130", "date": "2026-06-03", "method": "cash",  "status": "completed", "comment": "lesson pack"},
+        {"student_id": 2,  "amount": "210", "date": "2026-06-04", "method": "blick", "status": "booked", "comment": "comment4"},
+        {"student_id": 3,  "amount": "330", "date": "2026-06-04", "method": "blick", "status": "completed", "comment": "ok"},
+
+        {"student_id": 4,  "amount": "75",  "date": "2026-06-05", "method": "cash",  "status": "booked", "comment": "small payment"},
+        {"student_id": 5,  "amount": "260", "date": "2026-06-05", "method": "blick", "status": "completed", "comment": "auto"},
+        {"student_id": 6,  "amount": "95",  "date": "2026-06-06", "method": "cash",  "status": "booked", "comment": "comment5"},
+        {"student_id": 7,  "amount": "310", "date": "2026-06-06", "method": "blick", "status": "completed", "comment": "ok"}
+]
+,
+    "lesson_bulk": [
+        {"student_id": 1, "teacher_id": 1, "start": "2026-05-10T10:00:00", "end": "2026-05-10T11:00:00", "status": "scheduled"},
+        {"student_id": 2, "teacher_id": 1, "start": "2026-05-10T11:00:00", "end": "2026-05-10T12:00:00", "status": "completed"},
+        {"student_id": 3, "teacher_id": 2, "start": "2026-05-10T12:00:00", "end": "2026-05-10T13:00:00", "status": "scheduled"},
+        {"student_id": 4, "teacher_id": 2, "start": "2026-05-10T13:00:00", "end": "2026-05-10T14:00:00", "status": "cancelled"},
+
+        {"student_id": 5, "teacher_id": 1, "start": "2026-05-11T09:00:00", "end": "2026-05-11T10:00:00", "status": "completed"},
+        {"student_id": 6, "teacher_id": 1, "start": "2026-05-11T10:00:00", "end": "2026-05-11T11:00:00", "status": "scheduled"},
+        {"student_id": 7, "teacher_id": 2, "start": "2026-05-11T11:00:00", "end": "2026-05-11T12:00:00", "status": "completed"},
+        {"student_id": 8, "teacher_id": 2, "start": "2026-05-11T12:00:00", "end": "2026-05-11T13:00:00", "status": "scheduled"},
+
+        {"student_id": 9, "teacher_id": 1, "start": "2026-05-12T14:00:00", "end": "2026-05-12T15:00:00", "status": "completed"},
+        {"student_id": 10, "teacher_id": 1, "start": "2026-05-12T15:00:00", "end": "2026-05-12T16:00:00", "status": "scheduled"},
+        {"student_id": 11, "teacher_id": 2, "start": "2026-05-12T16:00:00", "end": "2026-05-12T17:00:00", "status": "completed"},
+        {"student_id": 12, "teacher_id": 2, "start": "2026-05-12T17:00:00", "end": "2026-05-12T18:00:00", "status": "scheduled"},
+
+        {"student_id": 1, "teacher_id": 1, "start": "2026-05-13T09:00:00", "end": "2026-05-13T10:00:00", "status": "scheduled"},
+        {"student_id": 2, "teacher_id": 1, "start": "2026-05-13T10:00:00", "end": "2026-05-13T11:00:00", "status": "completed"},
+        {"student_id": 3, "teacher_id": 2, "start": "2026-05-13T11:00:00", "end": "2026-05-13T12:00:00", "status": "scheduled"},
+        {"student_id": 4, "teacher_id": 2, "start": "2026-05-13T12:00:00", "end": "2026-05-13T13:00:00", "status": "completed"},
+
+        {"student_id": 5, "teacher_id": 1, "start": "2026-05-14T14:00:00", "end": "2026-05-14T15:00:00", "status": "scheduled"},
+        {"student_id": 6, "teacher_id": 1, "start": "2026-05-14T15:00:00", "end": "2026-05-14T16:00:00", "status": "completed"},
+        {"student_id": 7, "teacher_id": 2, "start": "2026-05-14T16:00:00", "end": "2026-05-14T17:00:00", "status": "scheduled"},
+        {"student_id": 8, "teacher_id": 2, "start": "2026-05-14T17:00:00", "end": "2026-05-14T18:00:00", "status": "completed"}
+]
+,
+    "student_c_r_m_bulk": [
+    {
+        "student_id": "1",
+        "adress": "Nałkowskiej 2B/11",
+        "birthday": "2004-03-12",
+        "grade": "8p",
+        "assigned_teacher": 1
+    },
+    {
+        "student_id": "2",
+        "adress": "Kartuska 88/5",
+        "birthday": "2005-07-21",
+        "grade": "7a",
+        "assigned_teacher": 2
+    },
+    {
+        "student_id": "3",
+        "adress": "Śląska 14/3",
+        "birthday": "2006-11-02",
+        "grade": "6b",
+        "assigned_teacher": 1
+    },
+    {
+        "student_id": "4",
+        "adress": "Chłopska 32/18",
+        "birthday": "2007-01-15",
+        "grade": "5c",
+        "assigned_teacher": 2
+    },
+    {
+        "student_id": "5",
+        "adress": "Obrońców Wybrzeża 11/42",
+        "birthday": "2008-09-09",
+        "grade": "4a",
+        "assigned_teacher": 1
+    },
+    {
+        "student_id": "6",
+        "adress": "Kołobrzeska 56/7",
+        "birthday": "2009-12-28",
+        "grade": "3d",
+        "assigned_teacher": 2
+    },
+    {
+        "student_id": "7",
+        "adress": "Piastowska 22/9",
+        "birthday": "2010-05-14",
+        "grade": "3c",
+        "assigned_teacher": 1
+    },
+    {
+        "student_id": "8",
+        "adress": "Grunwaldzka 211/4",
+        "birthday": "2011-02-03",
+        "grade": "2b",
+        "assigned_teacher": 2
+    },
+    {
+        "student_id": "9",
+        "adress": "Jagiellońska 8/12",
+        "birthday": "2012-04-19",
+        "grade": "2a",
+        "assigned_teacher": 1
+    },
+    {
+        "student_id": "10",
+        "adress": "Kościuszki 5/1",
+        "birthday": "2013-10-07",
+        "grade": "1c",
+        "assigned_teacher": 2
+    },
+    {
+        "student_id": "11",
+        "adress": "Wita Stwosza 33/6",
+        "birthday": "2014-08-30",
+        "grade": "1b",
+        "assigned_teacher": 1
+    },
+    {
+        "student_id": "12",
+        "adress": "Słowackiego 112/15",
+        "birthday": "2015-06-11",
+        "grade": "1a",
+        "assigned_teacher": 2
+    }
+],
+
+    "student_balance_bulk": [
+    {"student_id": 1, "balance": 120.00},
+    {"student_id": 2, "balance": -40.00},
+    {"student_id": 3, "balance": 0.00},
+    {"student_id": 4, "balance": 75.50},
+    {"student_id": 5, "balance": 200.00},
+    {"student_id": 6, "balance": -15.00},
+    {"student_id": 7, "balance": 50.00},
+    {"student_id": 8, "balance": 10.00},
+    {"student_id": 9, "balance": 300.00},
+    {"student_id": 10, "balance": -5.00},
+    {"student_id": 11, "balance": 90.00},
+    {"student_id": 12, "balance": 0.00}
+],
+    "student_note_bulk": [
+    {"student_id": 1, "author": "teacher_1", "text": "Shows strong progress in math."},
+    {"student_id": 1, "author": "teacher_1", "text": "Needs more practice with equations."},
+
+    {"student_id": 2, "author": "teacher_2", "text": "Often distracted during lessons."},
+    {"student_id": 2, "author": "teacher_2", "text": "Improved homework consistency."},
+
+    {"student_id": 3, "author": "teacher_1", "text": "Very motivated and focused."},
+    {"student_id": 3, "author": "teacher_1", "text": "Participates actively in class."},
+
+    {"student_id": 4, "author": "teacher_2", "text": "Struggles with fractions."},
+    {"student_id": 4, "author": "teacher_2", "text": "Good improvement this month."},
+
+    {"student_id": 5, "author": "teacher_1", "text": "Excellent attendance."},
+    {"student_id": 5, "author": "teacher_1", "text": "Strong analytical thinking."},
+
+    {"student_id": 6, "author": "teacher_2", "text": "Needs more confidence."},
+    {"student_id": 6, "author": "teacher_2", "text": "Parent requested weekly updates."},
+
+    {"student_id": 7, "author": "teacher_1", "text": "Very active in class discussions."},
+    {"student_id": 7, "author": "teacher_1", "text": "Sometimes rushes through tasks."},
+
+    {"student_id": 8, "author": "teacher_2", "text": "Good logical reasoning."},
+    {"student_id": 8, "author": "teacher_2", "text": "Needs to slow down and check work."},
+
+    {"student_id": 9, "author": "teacher_1", "text": "Strong in science topics."},
+    {"student_id": 9, "author": "teacher_1", "text": "Excellent problem‑solving skills."},
+
+    {"student_id": 10, "author": "teacher_2", "text": "Shy but improving steadily."},
+    {"student_id": 10, "author": "teacher_2", "text": "Better focus during lessons."},
+
+    {"student_id": 11, "author": "teacher_1", "text": "Very polite and attentive."},
+    {"student_id": 11, "author": "teacher_1", "text": "Good understanding of basics."},
+
+    {"student_id": 12, "author": "teacher_2", "text": "Needs reading support."},
+    {"student_id": 12, "author": "teacher_2", "text": "Shows curiosity and asks questions."}
+]
+
+
+}

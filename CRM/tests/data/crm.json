@@ -4,7 +4,8 @@
         "adress":"Nałkowskiej 2B/11",
         "birthday":"2004-03-12",
         "grade":"8p",
-        "notes":"very good student"
+        "notes":"very good student",
+        "assigned_teacher":1
     },
 
     "wrong_id":{

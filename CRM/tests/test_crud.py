@@ -1,6 +1,7 @@
 from core.db.database import SessionLocal
-from core.crud.crud import CRUDStudent
-from core.db.db_init import TestDB 
+from core.crud.crud import (
+    CRUDStudent,CRUDStudentCRM,CRUDStudentBalance,
+    CRUDLesson,CRUDSource,CRUDTeacher,CRUDPayment,CRUDStudentNote)
 from tests.test_utils import load_test_data
 
 class TestCRUD:
@@ -59,6 +60,22 @@ class TestCRUD:
                 db.rollback()
                 raise
 
+def initial_import():
+    def to_snake(name: str):
+        return ''.join(['_'+c.lower() if c.isupper() else c for c in name]).lstrip('_')
+
+    CRUDS=[CRUDStudent,CRUDTeacher,CRUDStudentCRM,CRUDSource,CRUDStudentNote,
+           CRUDLesson,CRUDStudentBalance,CRUDPayment]
+    for CRUD in CRUDS:
+        crud_class=CRUD()
+        name=to_snake(crud_class.model.__name__)+"_bulk"
+        table=TestCRUD(crud_class)
+        table.create_bulk('./data/init_import.json',name)
+        #print(load_test_data('./data/init_import.json', name))
+        #orm=TestCRUD(crud_class)
+        #orm.create_bulk()
+
+
 def test_student():
     print('#############TEST###############')
     crud_class=CRUDStudent()
@@ -67,10 +84,27 @@ def test_student():
     #student.delete_by_id(1).report()
     #student.update_by_id(11,'./data/students.json','student_update')
 
+def test_crm():
+    print('#############TEST###############')
+    crud_class=CRUDStudentCRM()
+    student_crm=TestCRUD(crud_class)
+    student_crm.create('./data/crm.json','standard').report()
 
-      
+def test_teacher():
+    print('#############TEST###############')
+    crud_class=CRUDTeacher()
+    teacher=TestCRUD(crud_class)
+    teacher.create('./data/teacher.json','standard').report()
+    #teacher.delete_by_id(1).report()
+
+def test_payments():
+    print('#############TEST###############')
+    crud_class=CRUDPayment()
+    payment=TestCRUD(crud_class)
+    payment.create('./data/payments.json','standard').report()
+
 def main():
-   test_student()
+   initial_import()
 
 
 
