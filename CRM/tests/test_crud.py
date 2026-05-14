@@ -66,10 +66,10 @@ def initial_import():
 
     CRUDS=[CRUDStudent,CRUDTeacher,CRUDStudentCRM,CRUDSource,CRUDStudentNote,
            CRUDLesson,CRUDStudentBalance,CRUDPayment]
-    for CRUD in CRUDS:
-        crud_class=CRUD()
-        name=to_snake(crud_class.model.__name__)+"_bulk"
-        table=TestCRUD(crud_class)
+    for schema in CRUDS:
+        
+        name=to_snake(schema.model.__name__)+"_bulk"
+        table=TestCRUD(schema)
         table.create_bulk('./data/init_import.json',name)
         #print(load_test_data('./data/init_import.json', name))
         #orm=TestCRUD(crud_class)
@@ -78,16 +78,16 @@ def initial_import():
 
 def test_student():
     print('#############TEST###############')
-    crud_class=CRUDStudent()
-    student=TestCRUD(crud_class)
-    student.create('./data/students.json','student_create')
+    
+    student=TestCRUD(CRUDStudent)
+    student.create('./data/students.json','student_create').report()
+    #student.create_bulk('./data/init_import.json','student_bulk')
     #student.delete_by_id(1).report()
     #student.update_by_id(11,'./data/students.json','student_update')
 
 def test_crm():
     print('#############TEST###############')
-    crud_class=CRUDStudentCRM()
-    student_crm=TestCRUD(crud_class)
+    student_crm=TestCRUD(CRUDStudentCRM)
     student_crm.create('./data/crm.json','standard').report()
 
 def test_teacher():

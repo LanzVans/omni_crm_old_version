@@ -2,46 +2,73 @@ from datetime import date, datetime
 from sqlalchemy import Date,DateTime
 from sqlalchemy.orm import Session
 from core.models.student import Student, StudentCRM, Source, StudentNote, StudentBalance, Payment, Lesson, Teacher
+from core.schemas.student import (
+    StudentCreate,StudentGet,StudentUpdate,
+    StudentCRMCreate,StudentCRMGet,StudentCRMUpdate,
+    SourceCreate,SourceGet,SourceUpdate,
+    StudentNoteCreate,StudentNoteGet,StudentNoteUpdate,
+    TeacherCreate,TeacherGet,TeacherUpdate,
+    StudentBalanceCreate,StudentBalanceUpdate,StudentBalanceGet,
+    PaymentCreate,PaymentGet,PaymentUpdate,
+    LessonCreate,LessonGet,LessonUpdate
+    )
+from typing import Generic, TypeVar
+from pydantic import BaseModel
 
-class CRUDBase:
-    model = None
+ModelType = TypeVar("ModelType")
+CreateSchemaType = TypeVar("CreateSchemaType",bound=BaseModel)
+UpdateSchemaType = TypeVar("UpdateSchemaType",bound=BaseModel)
+GetSchemaType = TypeVar("GetSchemaType",bound=BaseModel)
 
-    def __init__(self):
-        if self.model is None:
-            raise ValueError("CRUDBase requires model")
 
-    def create(self,db:Session,data:dict):
-        obj = Utils.model_from_json(self.model,data)
+class CRUDBase(Generic[ModelType,CreateSchemaType,UpdateSchemaType,GetSchemaType]):
+
+    def __init__(
+        self,
+        model:type[ModelType],
+        create_schema: type[CreateSchemaType],
+        update_schema: type[UpdateSchemaType],
+        get_schema: type[GetSchemaType]
+    ):
+        self.model=model
+        self.create_schema=create_schema
+        self.update_schema=update_schema
+        self.get_schema=get_schema
+
+    def create(self,db:Session,data:dict)->ModelType|None:
+        validated=self.create_schema(**data)
+        obj = self.model(**validated.model_dump())
         db.add(obj)
         db.commit()
         db.refresh(obj)
         return obj
     
-    def create_bulk(self,db:Session, data:list[dict]):
-        objs=[Utils.model_from_json(self.model,item) for item in data]
+    def create_bulk(self,db:Session, data:list[dict])->list[ModelType]|None:
+        validated=[self.create_schema(**item) for item in data]
+        objs=[self.model(**item.model_dump()) for item in validated]
         db.add_all(objs)
         db.commit()
         for obj in objs:
            db.refresh(obj)
         return objs
     
-    def get(self, db:Session, id:int):
+    def get(self, db:Session, id:int)->ModelType|None:
         obj = db.get(self.model,id)
         if obj is None:
             raise ValueError(f"{self.model.__name__} with id='{id}' not found")
         return obj
     
-    def delete(self,db:Session,id:int):
+    def delete(self,db:Session,id:int)->ModelType|None:
         obj=self.get(db,id)
         db.delete(obj)
         db.commit()
         return obj
     
-    def update(self, db:Session,id:int,obj_in:dict):
+    def update(self, db:Session,id:int,obj_in:dict)->ModelType|None:
         obj=self.get(db,id)
-        for key,value in (obj_in).items():
+        validated=self.update_schema(**obj_in)
+        for key,value in validated.model_dump(exclude_unset=True).items():
             if getattr(obj,key)!=value:
-                print('bla')
                 setattr(obj,key,value)
         db.commit()
         return obj
@@ -68,26 +95,56 @@ class Utils:
         return model(**filtered)
 
 
-class CRUDStudent(CRUDBase):
-    model = Student
+CRUDStudent=CRUDBase[Student,StudentCreate,StudentUpdate,StudentGet](
+    model = Student,
+    create_schema=StudentCreate,
+    get_schema=StudentGet,
+    update_schema=StudentUpdate)
 
-class CRUDStudentCRM(CRUDBase):
-    model = StudentCRM
+CRUDStudentCRM=CRUDBase[StudentCRM,StudentCRMCreate,StudentCRMUpdate,StudentCRMGet](
+    model = StudentCRM,
+    create_schema=StudentCRMCreate,
+    get_schema=StudentGet,
+    update_schema=StudentUpdate
+)
 
-class CRUDStudentNote(CRUDBase):
-    model = StudentNote
 
-class CRUDSource(CRUDBase):
-    model = Source
+CRUDStudentNote = CRUDBase[StudentNote,StudentNoteCreate,StudentNoteUpdate,StudentNoteGet](
+    model=StudentNote,
+    create_schema=StudentNoteCreate,
+    update_schema=StudentNoteUpdate,
+    get_schema=StudentNoteGet
+)
+CRUDSource = CRUDBase[Source,SourceCreate,SourceUpdate,SourceGet](
+    model=Source,
+    create_schema=SourceCreate,
+    update_schema=SourceUpdate,
+    get_schema=SourceGet
+)
+CRUDStudentBalance = CRUDBase[StudentBalance,StudentBalanceCreate,StudentBalanceUpdate,StudentBalanceGet](
+    model=StudentBalance,
+    create_schema=StudentBalanceCreate,
+    update_schema=StudentBalanceUpdate,
+    get_schema=StudentBalanceGet
+)
 
-class CRUDStudentBalance(CRUDBase):
-    model = StudentBalance
+CRUDPayment = CRUDBase[Payment,PaymentCreate,PaymentUpdate,PaymentGet](
+    model=Payment,
+    create_schema=PaymentCreate,
+    update_schema=PaymentUpdate,
+    get_schema=PaymentGet
+)
 
-class CRUDPayment(CRUDBase):
-    model = Payment
+CRUDTeacher = CRUDBase[Teacher,TeacherCreate,TeacherUpdate,TeacherGet](
+    model=Teacher,
+    create_schema=TeacherCreate,
+    update_schema=TeacherUpdate,
+    get_schema=TeacherGet
+)
 
-class CRUDTeacher(CRUDBase):
-    model = Teacher
-
-class CRUDLesson(CRUDBase):
-    model = Lesson
+CRUDLesson = CRUDBase[Lesson,LessonCreate,LessonUpdate,LessonGet](
+    model=Lesson,
+    create_schema=LessonCreate,
+    update_schema=LessonUpdate,
+    get_schema=LessonGet
+)
