@@ -35,17 +35,21 @@ class CRUDBase(Generic[ModelType,CreateSchemaType,UpdateSchemaType,GetSchemaType
         self.update_schema=update_schema
         self.get_schema=get_schema
 
-    def create(self,db:Session,data:dict)->ModelType|None:
-        validated=self.create_schema(**data)
-        obj = self.model(**validated.model_dump())
+    def create(self,db:Session,data:dict|CreateSchemaType)->ModelType|None:
+        if not isinstance(data,self.create_schema):
+            data=self.create_schema(**data)
+
+        obj = self.model(**data.model_dump())
         db.add(obj)
         db.commit()
         db.refresh(obj)
         return obj
     
-    def create_bulk(self,db:Session, data:list[dict])->list[ModelType]|None:
-        validated=[self.create_schema(**item) for item in data]
-        objs=[self.model(**item.model_dump()) for item in validated]
+    def create_bulk(self,db:Session, data:list[dict]|list[CreateSchemaType])->list[ModelType]|None:
+        if not isinstance(data[0],self.create_schema):
+            data=[self.create_schema(**item) for item in data]
+
+        objs=[self.model(**item.model_dump()) for item in data]
         db.add_all(objs)
         db.commit()
         for obj in objs:
@@ -64,10 +68,12 @@ class CRUDBase(Generic[ModelType,CreateSchemaType,UpdateSchemaType,GetSchemaType
         db.commit()
         return obj
     
-    def update(self, db:Session,id:int,obj_in:dict)->ModelType|None:
+    def update(self, db:Session,id:int,obj_in:dict|UpdateSchemaType)->ModelType|None:
         obj=self.get(db,id)
-        validated=self.update_schema(**obj_in)
-        for key,value in validated.model_dump(exclude_unset=True).items():
+        if not isinstance(obj_in,self.update_schema):
+           obj_in=self.update_schema(**obj_in)
+        
+        for key,value in obj_in.model_dump(exclude_unset=True).items():
             if getattr(obj,key)!=value:
                 setattr(obj,key,value)
         db.commit()
